@@ -70,15 +70,18 @@ sudo apt-get update -qq
 sudo apt-get install -y -qq mosquitto mosquitto-clients
 
 # BirdNET-Pi settings and notifications
-sudo cp birdnet.conf /etc/birdnet/birdnet.conf
-sudo sed -i "s/^SITE_NAME=.*/SITE_NAME=\"$(hostname)\"/" /etc/birdnet/birdnet.conf
-cp apprise.txt body.txt ~/BirdNET-Pi/
+cp birdnet.conf apprise.txt body.txt ~/BirdNET-Pi/
 
 # nature and its service
-curl -fsS "$NATURE_URL/nature" -o /tmp/nature
-curl -fsS "$NATURE_URL/nature.service" -o /tmp/nature.service
-sudo install -m 755 /tmp/nature /usr/local/bin/nature
-sudo install -m 644 /tmp/nature.service /etc/systemd/system/nature.service
+NATURE_INSTALL_DIR="${HOME}/nature.install"
+mkdir -p "${NATURE_INSTALL_DIR}"
+curl -fsS "$NATURE_URL/nature" -o "${NATURE_INSTALL_DIR}/nature"
+chmod +x "${NATURE_INSTALL_DIR}/nature"
+sudo ln -sf "${NATURE_INSTALL_DIR}/nature" /usr/local/bin/nature
+
+curl -fsS "$NATURE_URL/nature.service" -o "${NATURE_INSTALL_DIR}/nature.service"
+sudo ln -sf "${NATURE_INSTALL_DIR}/nature.service" /etc/systemd/system/nature.service
+
 sudo systemctl daemon-reload
 sudo systemctl enable --quiet nature
 
@@ -94,7 +97,7 @@ remote_password $MQTT_PASSWORD
 topic # out 0
 log_type all
 EOF
-sudo chgrp mosquitto /etc/mosquitto/conf.d/bridge.conf
+sudo chown mosquitto:mosquitto /etc/mosquitto/conf.d/bridge.conf
 sudo chmod 640 /etc/mosquitto/conf.d/bridge.conf
 sudo systemctl restart mosquitto
 

@@ -1,1 +1,1 @@
-{ "common_name":"$comname", "species":"$sciname", "date":"$date", "time":"$time", "confidence":$confidence, "latitude": $latitude, "longitude":$longitude, "file":"$listenurl"}
+{ "site_name":"birdnet-anon", "common_name":"$comname", "species":"$sciname", "reported":"$date $time", "confidence":$confidence, "latitude":$latitude, "longitude":$longitude, "fuzz":false }
