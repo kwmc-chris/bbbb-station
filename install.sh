@@ -70,7 +70,10 @@ sudo apt-get update -qq
 sudo apt-get install -y -qq mosquitto mosquitto-clients
 
 # BirdNET-Pi settings and notifications
+
 cp birdnet.conf apprise.txt body.txt ~/BirdNET-Pi/
+
+chmod g+w ~/BirdNET-Pi/birdnet.conf ~/BirdNET-Pi/apprise.txt ~/BirdNET-Pi/body.txt
 
 # nature and its service
 NATURE_INSTALL_DIR="${HOME}/nature.install"
