@@ -88,11 +88,11 @@ sudo systemctl disable --quiet avahi-alias@.service || true
 # MQTT bridge to the remote server
 sudo tee /etc/mosquitto/conf.d/bridge.conf > /dev/null << EOF
 connection birdnet
-bridge_protocol_version mqttv311
 address $MQTT_ADDRESS
 remote_username $MQTT_USER
 remote_password $MQTT_PASSWORD
 topic # out 0
+log_type all
 EOF
 sudo chgrp mosquitto /etc/mosquitto/conf.d/bridge.conf
 sudo chmod 640 /etc/mosquitto/conf.d/bridge.conf
