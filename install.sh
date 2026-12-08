@@ -91,6 +91,10 @@ sudo systemctl enable --quiet nature
 # turn off BirdNET-Pi's avahi-alias
 sudo systemctl disable --quiet avahi-alias@.service || true
 
+# USB speaker (Jieli 3654:4755): PulseAudio leaves it free for bbbb-display's birdsong
+echo 'SUBSYSTEM=="sound", ATTRS{idVendor}=="3654", ATTRS{idProduct}=="4755", ENV{PULSE_IGNORE}="1"' |
+    sudo tee /etc/udev/rules.d/90-speaker-no-pulse.rules > /dev/null
+
 # MQTT bridge to the remote server
 sudo tee /etc/mosquitto/conf.d/bridge.conf > /dev/null << EOF
 connection birdnet

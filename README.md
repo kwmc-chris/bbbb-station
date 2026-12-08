@@ -75,3 +75,4 @@ systemctl list-unit-files 'avahi-alias*'       # should be disabled
 - The MQTT bridge is made from `station.env`. The `bridge.conf` in nature's web folder isn't used.
 - Each Pi connects to the remote server as `<hostname>.birdnet`, so hostnames must be unique, or two Pis will keep knocking each other off.
 - Add `log_type all` to `/etc/mosquitto/conf.d/bridge.conf` only while testing: it logs every message.
+- PulseAudio leaves the USB speaker (Jieli, USB ID `3654:4755`) alone, so bbbb-display can play birdsong through it. BirdNET-Pi still records from the mic through PulseAudio. A different speaker model needs its own USB ID in `/etc/udev/rules.d/90-speaker-no-pulse.rules` (`lsusb` shows it).
